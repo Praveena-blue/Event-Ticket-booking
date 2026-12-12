@@ -17,3 +17,6 @@ class EventOut(EventCreate):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+class AddSeatsRequest(BaseModel):
+    # strict=True rejects decimals like 2.5 and text like "ten".
+    seats: int = Field(gt=0, strict=True)
