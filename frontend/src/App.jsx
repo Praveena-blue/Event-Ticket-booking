@@ -1,3 +1,4 @@
+import Admin from './pages/Admin'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Events from './pages/Events'
@@ -16,6 +17,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/" element={<Protected><Events /></Protected>} />
+      <Route path="/admin" element={<Protected><Admin /></Protected>} />
     </Routes>
   )
 }
