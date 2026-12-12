@@ -1,3 +1,4 @@
+import MyBookings from './pages/MyBookings'
 import Admin from './pages/Admin'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
@@ -18,6 +19,7 @@ export default function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/" element={<Protected><Events /></Protected>} />
       <Route path="/admin" element={<Protected><Admin /></Protected>} />
+      <Route path="/my-bookings" element={<Protected><MyBookings /></Protected>} />
     </Routes>
   )
 }
