@@ -1,6 +1,7 @@
-from datetime import datetime
+from datetime import date, datetime, time
+from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_user, require_admin
@@ -100,3 +101,34 @@ def add_seats(
     db.commit()
     db.refresh(event)
     return event
+@router.get("/search", response_model=list[EventOut])
+def search_events(
+    name: Optional[str] = None,
+    venue: Optional[str] = None,
+    category: Optional[str] = None,
+    date_from: Optional[date] = None,
+    date_to: Optional[date] = None,
+    min_price: Optional[float] = Query(default=None, ge=0),
+    max_price: Optional[float] = Query(default=None, ge=0),
+    db: Session = Depends(get_db),
+    _user=Depends(get_current_user),
+):
+    """Search upcoming events. Every filter is optional and filters combine."""
+    query = db.query(Event).filter(Event.date_time > datetime.now())
+
+    if name:
+        query = query.filter(Event.name.ilike(f"%{name}%"))
+    if venue:
+        query = query.filter(Event.venue.ilike(f"%{venue}%"))
+    if category:
+        query = query.filter(Event.category.ilike(category))
+    if date_from:
+        query = query.filter(Event.date_time >= datetime.combine(date_from, time.min))
+    if date_to:
+        query = query.filter(Event.date_time <= datetime.combine(date_to, time.max))
+    if min_price is not None:
+        query = query.filter(Event.ticket_price >= min_price)
+    if max_price is not None:
+        query = query.filter(Event.ticket_price <= max_price)
+
+    return query.order_by(Event.date_time).all()
