@@ -23,3 +23,22 @@ def book_event(
 ):
     """Book tickets for an event."""
     return booking_service.book_tickets(db, user.id, event_id, payload.tickets)
+
+
+@router.get("/api/bookings/me", response_model=list[BookingOut])
+def my_bookings(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """List the logged-in user's bookings."""
+    return booking_service.list_user_bookings(db, user.id)
+
+
+@router.post("/api/bookings/{booking_id}/cancel", response_model=BookingOut)
+def cancel_booking(
+    booking_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """Cancel one of your own bookings (before the event starts)."""
+    return booking_service.cancel_booking(db, user.id, booking_id)
