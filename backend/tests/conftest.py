@@ -1,3 +1,5 @@
+from app.core.security import hash_password
+from app.models.user import User
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
@@ -29,3 +31,28 @@ def client():
     app.dependency_overrides.clear()
     Base.metadata.drop_all(bind=engine)
     engine.dispose()
+    from app.core.security import hash_password
+from app.models.user import User
+
+
+def _make_headers(client, email, role):
+    """Create a user directly in the test database and return login headers."""
+    override = list(app.dependency_overrides.values())[0]
+    db = next(override())
+    db.add(User(name=email, email=email, password_hash=hash_password("Secret123"), role=role))
+    db.commit()
+    db.close()
+    token = client.post(
+        "/api/auth/login", json={"email": email, "password": "Secret123"}
+    ).json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture()
+def admin_headers(client):
+    return _make_headers(client, "admin@example.com", "ADMIN")
+
+
+@pytest.fixture()
+def user_headers(client):
+    return _make_headers(client, "user@example.com", "USER")
