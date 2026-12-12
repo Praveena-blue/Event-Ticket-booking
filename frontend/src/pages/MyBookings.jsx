@@ -37,7 +37,7 @@ export default function MyBookings() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-indigo-200">
       <Navbar />
       <div className="max-w-4xl mx-auto p-4">
         <h1 className="text-2xl font-bold text-gray-900 mb-4">My bookings</h1>
