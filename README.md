@@ -1,4 +1,4 @@
- # Event Ticket Booking System
+# Event Ticket Booking System
 
 A full-stack web app where users can browse upcoming events, book tickets, and cancel bookings, while admins manage events and seats.
 
@@ -60,22 +60,22 @@ pytest --cov=app --cov-report=term-missing
 ## Screenshots
 
 ### 1. Login
-![Login](screenshots/login.png)
+![Login](screenshots/1-login.png)
 
 ### 2. Admin panel
-![Admin](screenshots/admin.png)
+![Admin](screenshots/2-admin.png)
 
 ### 3. Events
-![Events](screenshots/events.png)
+![Events](screenshots/3-events.png)
 
 ### 4. Booking
-![Booking](screenshots/booking.png)
+![Booking](screenshots/4-booking.png)
 
 ### 5. Sold out
-![Sold out](screenshots/sold_out_ticket.png)
+![Sold out](screenshots/5-sold-out.png)
 
 ### 6. My Bookings
-![My Bookings](screenshots/my_bookings.png)
+![My Bookings](screenshots/6-my-bookings.png)
 
 ## My AI Usage
 
