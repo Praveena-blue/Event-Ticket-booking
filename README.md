@@ -75,7 +75,7 @@ pytest --cov=app --cov-report=term-missing
 - **Claude (Anthropic)**, in the chat interface. This was the only AI tool I used.
 
 ### How I used it
-- I uploaded the assessment PDF and asked Claude for step-by-step guidance, one step at a time.
+- I uploaded the assessment PDF and asked Claude for step-by-step guidance, one step at a time, it guide ma as a real person, i am really happy.
 - Claude suggested the tech stack, the folder structure and the data model.
 - For the backend we followed Red, Green, Refactor. Claude drafted the pytest tests first, I ran them and saw them fail, then Claude drafted the code and I pasted it in and ran the tests until they passed (register, login, JWT guards, events, booking, cancellation, search).
 - Claude drafted the React pages and components (login, register, events with search, booking modal, My Bookings, admin panel).
