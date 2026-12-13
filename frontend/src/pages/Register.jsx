@@ -41,6 +41,7 @@ export default function Register() {
         <input
           type="text"
           placeholder="Full name"
+          autoComplete="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -49,6 +50,7 @@ export default function Register() {
         <input
           type="email"
           placeholder="Email"
+          add autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -56,6 +58,7 @@ export default function Register() {
         />
         <input
           type="password"
+          autoComplete="new-password"
           placeholder="Password (min 8 characters)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
