@@ -59,13 +59,6 @@ pytest --cov=app --cov-report=term-missing
 
 ## Screenshots
 
-| | |
-|---|---|
-| Login | ![Login](screenshots/login.png) |
-| Events | ![Events](screenshots/events.png) |
-| Booking | ![Booking](screenshots/booking.png) |
-| My Bookings | ![My Bookings](screenshots/my_bookings.png) |
-| Admin | ![Admin](screenshots/admin.png) |
 | Sold out | ![Sold out](screenshots/sold_out_ticket.png) |
 
 
@@ -80,7 +73,28 @@ pytest --cov=app --cov-report=term-missing
 - For the backend we followed Red, Green, Refactor. Claude drafted the pytest tests first, I ran them and saw them fail, then Claude drafted the code and I pasted it in and ran the tests until they passed (register, login, JWT guards, events, booking, cancellation, search).
 - Claude drafted the React pages and components (login, register, events with search, booking modal, My Bookings, admin panel).
 - Claude helped me debug problems such as the PowerShell execution policy, a failed pip download, a wrongly named file, and code pasted into the wrong file.
-- I made the choices about the stack, colours and sample events, typed the commands, ran every test and checked the app in the browser.
+- I made the choices about the stack, colours and 
+| | |
+|---|---|
+| ## Screenshots
+
+### 1. Login
+![Login](screenshots/1-login.png)
+
+### 2. Admin panel
+![Admin](screenshots/2-admin.png)
+
+### 3. Events
+![Events](screenshots/3-events.png)
+
+### 4. Booking
+![Booking](screenshots/4-booking.png)
+
+### 5. Sold out
+![Sold out](screenshots/5-sold-out.png)
+
+### 6. My Bookings
+![My Bookings](screenshots/6-my-bookings.png) commands, ran every test and checked the app in the browser.
 
 ### Co-author trailers
 Most commits from the database step onward include `Co-authored-by: Claude`. My first few commits (project structure, dependencies, health check) were made before I added the trailer, so they do not have it.
